@@ -139,7 +139,7 @@
                             <p class="mt-3">Es ist geplant, die Webseite fortlaufend zu erweitern.
                                 Dies soll unter anderem durch das Einbinden von Erscheinungsdaten
                                 von Werken und Rezensionen geschehen, die in der Datenbank <a
-                                    href="https://pmb.acdh.oeaw.ac.at/apis/entities/entity/work/list/&amp;related_entity_name=schnitzler"
+                                    href="https://pmb.acdh.oeaw.ac.at/"
                                     >PMB</a> gesammelt sind.</p>
                             <p class="mt-3">Das Datenkorpus kann zur Gänze – oder in Teilen – auf <a
                                     href="https://github.com/arthur-schnitzler/schnitzler-chronik-data/"
