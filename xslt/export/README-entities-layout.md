@@ -156,7 +156,7 @@ Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
   Chronik-Website veröffentlichen, dann die Projekte neu bauen. Inline-SVG vermeiden, da es
   in jede Entitätsseite kopiert wird.
 - Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
-  `@cluster` erscheinen in der Restgruppe "Mehr" (immer zuletzt).
+  `@cluster` folgen am Ende als einfache Reihe ohne Überschrift und Einrückung.
 - Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
   (ohne JavaScript; der Zustand wird nicht gespeichert).
 - Enthält die Liste keine `cluster` (z. B. eine ältere projekteigene Kopie), wird der

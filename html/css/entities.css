@@ -291,8 +291,13 @@
 .ressourcen-gruppe:first-child {
     padding-top: 2px;
 }
-.ressourcen-gruppe + .ressourcen-gruppe {
+.ressourcen-gruppe + .ressourcen-gruppe,
+.ressourcen-gruppe + .ressourcen-rest {
     border-top: 1px solid var(--entity-border-soft);
+}
+/* Pills ohne Cluster: am Ende, ohne Überschrift und Einrückung */
+.ressourcen-gruppe + .ressourcen-rest {
+    padding-top: 10px;
 }
 .ressourcen-icon {
     flex: none;

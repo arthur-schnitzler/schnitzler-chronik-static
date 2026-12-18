@@ -9,7 +9,7 @@ several folders of one work have to be shown)
     <!-- Gruppen (Cluster) für den Ressourcen-Block der Entitätsseiten (entities.xsl).
     * Jedes item verweist mit @cluster auf eine cluster/@id; die Reihenfolge der
       cluster-Elemente ist die Reihenfolge der Gruppen. Items ohne (bekannten) @cluster
-      landen in einer Restgruppe "Mehr" (immer zuletzt).
+      folgen am Ende als einfache Reihe ohne Überschrift.
     * Die Icons von Schnitzler, Kraus und Bahr sind aus Porträtfotos vektorisiert (potrace, drei bzw. vier Tonstufen).
       Sie liegen zentral in html/images/ von schnitzler-chronik-static und werden per URL verlinkt,
       damit sie nicht in jede Entitätsseite eingebettet werden.

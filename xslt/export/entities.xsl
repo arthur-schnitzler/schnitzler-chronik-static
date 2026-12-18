@@ -701,7 +701,7 @@
     <!-- Ressourcen-Block: bunte Pills aus list-of-relevant-uris
          (alle Idnos, die nicht Normdaten sind). Sind in list-of-relevant-uris
          cluster-Elemente definiert, werden die Pills nach item/@cluster gruppiert
-         (Gruppe mit Icon/Initialen und Beschriftung); sonst wie bisher als eine Reihe.
+         (Gruppe mit Icon/Initialen und Beschriftung); Pills ohne Cluster folgen als eine Reihe.
          Wikipedia wird jeweils zuerst gerendert. -->
     <xsl:template name="lod-ressourcen">
         <xsl:param name="idno" as="node()"/>
@@ -721,7 +721,7 @@
             <xsl:variable name="cluster-ids" as="xs:string*" select="$clusters/@id/string()"/>
             <xsl:variable name="wiki-cluster" as="xs:string" select="
                     string(key('only-relevant-uris', 'wikipedia', $relevant-uris)[1]/@cluster[. = $cluster-ids])"/>
-            <!-- Gruppen in Reihenfolge der cluster-Elemente, Restgruppe zuletzt;
+            <!-- Gruppen in Reihenfolge der cluster-Elemente, Pills ohne Cluster zuletzt;
                  leere Gruppen liefert ressourcen-gruppe nicht aus -->
             <xsl:variable name="gruppen" as="element()*">
                 <xsl:for-each select="$clusters">
@@ -743,19 +743,9 @@
             </xsl:variable>
             <div class="side-block">
                 <h3>Ressourcen</h3>
-                <xsl:choose>
-                    <!-- keine Cluster definiert oder nur die Restgruppe: ungruppiert wie bisher -->
-                    <xsl:when test="empty($gruppen[@data-cluster != ''])">
-                        <p class="buttonreihe">
-                            <xsl:copy-of select="$gruppen/descendant::*[@class = 'buttonreihe']/node()"/>
-                        </p>
-                    </xsl:when>
-                    <xsl:otherwise>
-                        <div class="ressourcen-gruppen">
-                            <xsl:copy-of select="$gruppen"/>
-                        </div>
-                    </xsl:otherwise>
-                </xsl:choose>
+                <div class="ressourcen-gruppen">
+                    <xsl:copy-of select="$gruppen"/>
+                </div>
                 <!-- Modals für @ana='multiple' nur einmal ausgeben -->
                 <xsl:variable name="alle-links" as="node()*">
                     <xsl:call-template name="mam:idnosToLinks">
@@ -766,7 +756,7 @@
             </div>
         </xsl:if>
     </xsl:template>
-    <!-- Eine Gruppe des Ressourcen-Blocks; $cluster leer = Restgruppe.
+    <!-- Eine Gruppe des Ressourcen-Blocks; $cluster leer = Pills ohne Cluster.
          Liefert nichts, wenn keine Pill entsteht. -->
     <xsl:template name="ressourcen-gruppe">
         <xsl:param name="cluster" as="element()?"/>
@@ -793,46 +783,51 @@
         </xsl:variable>
         <xsl:variable name="pills" select="$links[not(self::* and tokenize(@class, '\s+') = 'modal')]"/>
         <xsl:if test="exists($pills[self::*])">
-            <xsl:variable name="label" select="
-                    if ($cluster) then
-                        normalize-space($cluster/label)
-                    else
-                        'Mehr'"/>
-            <!-- einklappbar, standardmäßig offen -->
-            <details class="ressourcen-gruppe" data-cluster="{string($cluster/@id)}" open="open">
-                <summary>
-                    <xsl:choose>
-                        <xsl:when test="$cluster/icon/@src">
-                            <img class="ressourcen-icon" src="{$cluster/icon/@src}" alt=""/>
-                        </xsl:when>
-                        <xsl:when test="$cluster/icon/*">
-                            <span class="ressourcen-icon" aria-hidden="true">
-                                <xsl:copy-of select="$cluster/icon/*" copy-namespaces="no"/>
+            <xsl:choose>
+                <xsl:when test="$cluster">
+                    <!-- einklappbar, standardmäßig offen -->
+                    <details class="ressourcen-gruppe" data-cluster="{$cluster/@id}" open="open">
+                        <summary>
+                            <xsl:choose>
+                                <xsl:when test="$cluster/icon/@src">
+                                    <img class="ressourcen-icon" src="{$cluster/icon/@src}" alt=""/>
+                                </xsl:when>
+                                <xsl:when test="$cluster/icon/*">
+                                    <span class="ressourcen-icon" aria-hidden="true">
+                                        <xsl:copy-of select="$cluster/icon/*" copy-namespaces="no"/>
+                                    </span>
+                                </xsl:when>
+                                <xsl:otherwise>
+                                    <span class="ressourcen-icon ressourcen-icon-initialen" aria-hidden="true">
+                                        <xsl:if test="$cluster/color">
+                                            <xsl:attribute name="style"
+                                                select="concat('background-color: ', normalize-space($cluster/color))"/>
+                                        </xsl:if>
+                                        <xsl:value-of select="
+                                                if ($cluster/initials) then
+                                                    normalize-space($cluster/initials)
+                                                else
+                                                    '+'"/>
+                                    </span>
+                                </xsl:otherwise>
+                            </xsl:choose>
+                            <span class="ressourcen-gruppe-label">
+                                <xsl:value-of select="normalize-space($cluster/label)"/>
                             </span>
-                        </xsl:when>
-                        <xsl:otherwise>
-                            <span class="ressourcen-icon ressourcen-icon-initialen" aria-hidden="true">
-                                <xsl:if test="$cluster/color">
-                                    <xsl:attribute name="style"
-                                        select="concat('background-color: ', normalize-space($cluster/color))"/>
-                                </xsl:if>
-                                <xsl:value-of select="
-                                        if ($cluster/initials) then
-                                            normalize-space($cluster/initials)
-                                        else
-                                            '+'"/>
-                            </span>
-                        </xsl:otherwise>
-                    </xsl:choose>
-                    <span class="ressourcen-gruppe-label">
-                        <xsl:value-of select="$label"/>
-                    </span>
-                    <span class="ressourcen-chevron" aria-hidden="true"/>
-                </summary>
-                <p class="buttonreihe">
-                    <xsl:copy-of select="$pills"/>
-                </p>
-            </details>
+                            <span class="ressourcen-chevron" aria-hidden="true"/>
+                        </summary>
+                        <p class="buttonreihe">
+                            <xsl:copy-of select="$pills"/>
+                        </p>
+                    </details>
+                </xsl:when>
+                <!-- ohne Cluster: nur die Pills, ohne Überschrift und Einrückung -->
+                <xsl:otherwise>
+                    <p class="buttonreihe ressourcen-rest">
+                        <xsl:copy-of select="$pills"/>
+                    </p>
+                </xsl:otherwise>
+            </xsl:choose>
         </xsl:if>
     </xsl:template>
     <!-- Anzahl der direkten Erwähnungen einer Entität -->
