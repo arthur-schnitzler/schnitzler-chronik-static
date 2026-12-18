@@ -699,7 +699,10 @@
         </xsl:if>
     </xsl:template>
     <!-- Ressourcen-Block: bunte Pills aus list-of-relevant-uris
-         (alle Idnos, die nicht Normdaten sind). Wikipedia wird zuerst gerendert. -->
+         (alle Idnos, die nicht Normdaten sind). Sind in list-of-relevant-uris
+         cluster-Elemente definiert, werden die Pills nach item/@cluster gruppiert
+         (Gruppe mit Icon/Initialen und Beschriftung); sonst wie bisher als eine Reihe.
+         Wikipedia wird jeweils zuerst gerendert. -->
     <xsl:template name="lod-ressourcen">
         <xsl:param name="idno" as="node()"/>
         <xsl:variable name="wiki-idno"
@@ -714,22 +717,122 @@
         </xsl:variable>
         <xsl:if
             test="$wiki-idno or key('only-relevant-uris', $res-idnos/tei:idno/@subtype, $relevant-uris)[1]">
+            <xsl:variable name="clusters" select="$relevant-uris/descendant::cluster[@id]"/>
+            <xsl:variable name="cluster-ids" as="xs:string*" select="$clusters/@id/string()"/>
+            <xsl:variable name="wiki-cluster" as="xs:string" select="
+                    string(key('only-relevant-uris', 'wikipedia', $relevant-uris)[1]/@cluster[. = $cluster-ids])"/>
+            <!-- Gruppen in Reihenfolge der cluster-Elemente, Restgruppe zuletzt;
+                 leere Gruppen liefert ressourcen-gruppe nicht aus -->
+            <xsl:variable name="gruppen" as="element()*">
+                <xsl:for-each select="$clusters">
+                    <xsl:variable name="cid" select="string(@id)"/>
+                    <xsl:call-template name="ressourcen-gruppe">
+                        <xsl:with-param name="cluster" select="."/>
+                        <xsl:with-param name="idnos"
+                            select="$res-idnos/tei:idno[key('only-relevant-uris', @subtype, $relevant-uris)/@cluster = $cid]"/>
+                        <xsl:with-param name="wiki-idno"
+                            select="$wiki-idno[$wiki-cluster = $cid]"/>
+                    </xsl:call-template>
+                </xsl:for-each>
+                <xsl:call-template name="ressourcen-gruppe">
+                    <xsl:with-param name="cluster" select="()"/>
+                    <xsl:with-param name="idnos"
+                        select="$res-idnos/tei:idno[not(key('only-relevant-uris', @subtype, $relevant-uris)/@cluster = $cluster-ids)]"/>
+                    <xsl:with-param name="wiki-idno" select="$wiki-idno[$wiki-cluster = '']"/>
+                </xsl:call-template>
+            </xsl:variable>
             <div class="side-block">
                 <h3>Ressourcen</h3>
-                <p class="buttonreihe">
-                    <xsl:if test="$wiki-idno">
-                        <xsl:variable name="wiki-item"
-                            select="key('only-relevant-uris', 'wikipedia', $relevant-uris)"/>
-                        <xsl:call-template name="mam:pill">
-                            <xsl:with-param name="current-idno" select="$wiki-idno"/>
-                            <xsl:with-param name="pill" select="$wiki-item"/>
-                        </xsl:call-template>
-                    </xsl:if>
+                <xsl:choose>
+                    <!-- keine Cluster definiert oder nur die Restgruppe: ungruppiert wie bisher -->
+                    <xsl:when test="empty($gruppen[@data-cluster != ''])">
+                        <p class="buttonreihe">
+                            <xsl:copy-of select="$gruppen/descendant::*[@class = 'buttonreihe']/node()"/>
+                        </p>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <div class="ressourcen-gruppen">
+                            <xsl:copy-of select="$gruppen"/>
+                        </div>
+                    </xsl:otherwise>
+                </xsl:choose>
+                <!-- Modals für @ana='multiple' nur einmal ausgeben -->
+                <xsl:variable name="alle-links" as="node()*">
                     <xsl:call-template name="mam:idnosToLinks">
                         <xsl:with-param name="idnos-of-current" select="$res-idnos"/>
                     </xsl:call-template>
-                </p>
+                </xsl:variable>
+                <xsl:copy-of select="$alle-links[self::*][tokenize(@class, '\s+') = 'modal']"/>
             </div>
+        </xsl:if>
+    </xsl:template>
+    <!-- Eine Gruppe des Ressourcen-Blocks; $cluster leer = Restgruppe.
+         Liefert nichts, wenn keine Pill entsteht. -->
+    <xsl:template name="ressourcen-gruppe">
+        <xsl:param name="cluster" as="element()?"/>
+        <xsl:param name="idnos" as="element()*"/>
+        <xsl:param name="wiki-idno" as="element()?"/>
+        <xsl:variable name="links" as="node()*">
+            <xsl:if test="$wiki-idno">
+                <xsl:call-template name="mam:pill">
+                    <xsl:with-param name="current-idno" select="$wiki-idno"/>
+                    <xsl:with-param name="pill"
+                        select="key('only-relevant-uris', 'wikipedia', $relevant-uris)[1]"/>
+                </xsl:call-template>
+            </xsl:if>
+            <xsl:if test="exists($idnos)">
+                <xsl:variable name="idnos-el" as="node()">
+                    <xsl:element name="idnos">
+                        <xsl:copy-of select="$idnos"/>
+                    </xsl:element>
+                </xsl:variable>
+                <xsl:call-template name="mam:idnosToLinks">
+                    <xsl:with-param name="idnos-of-current" select="$idnos-el"/>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:variable>
+        <xsl:variable name="pills" select="$links[not(self::* and tokenize(@class, '\s+') = 'modal')]"/>
+        <xsl:if test="exists($pills[self::*])">
+            <xsl:variable name="label" select="
+                    if ($cluster) then
+                        normalize-space($cluster/label)
+                    else
+                        'Mehr'"/>
+            <!-- einklappbar, standardmäßig offen -->
+            <details class="ressourcen-gruppe" data-cluster="{string($cluster/@id)}" open="open">
+                <summary>
+                    <xsl:choose>
+                        <xsl:when test="$cluster/icon/@src">
+                            <img class="ressourcen-icon" src="{$cluster/icon/@src}" alt=""/>
+                        </xsl:when>
+                        <xsl:when test="$cluster/icon/*">
+                            <span class="ressourcen-icon" aria-hidden="true">
+                                <xsl:copy-of select="$cluster/icon/*" copy-namespaces="no"/>
+                            </span>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <span class="ressourcen-icon ressourcen-icon-initialen" aria-hidden="true">
+                                <xsl:if test="$cluster/color">
+                                    <xsl:attribute name="style"
+                                        select="concat('background-color: ', normalize-space($cluster/color))"/>
+                                </xsl:if>
+                                <xsl:value-of select="
+                                        if ($cluster/initials) then
+                                            normalize-space($cluster/initials)
+                                        else
+                                            '+'"/>
+                            </span>
+                        </xsl:otherwise>
+                    </xsl:choose>
+                    <span class="ressourcen-gruppe-label">
+                        <xsl:value-of select="$label"/>
+                    </span>
+                    <span class="ressourcen-chevron" aria-hidden="true"/>
+                </summary>
+                <p class="buttonreihe">
+                    <xsl:copy-of select="$pills"/>
+                </p>
+            </details>
         </xsl:if>
     </xsl:template>
     <!-- Anzahl der direkten Erwähnungen einer Entität -->
@@ -1434,9 +1537,7 @@
                         <xsl:call-template name="lod-normdaten">
                             <xsl:with-param name="idno" select="$idnos"/>
                         </xsl:call-template>
-                        <xsl:call-template name="event-row-theaterzettel">
-                            <xsl:with-param name="entity" select="."/>
-                        </xsl:call-template>
+                        
                         <xsl:call-template name="event-row-tageszeitungen">
                             <xsl:with-param name="entity" select="."/>
                         </xsl:call-template>
@@ -1681,38 +1782,7 @@
             </tr>
         </xsl:if>
     </xsl:template>
-    <!-- Theaterzettel-Zeile (nur Burgtheater-Vorstellungen) -->
-    <xsl:template name="event-row-theaterzettel">
-        <xsl:param name="entity" as="node()"/>
-        <xsl:if
-            test="($entity/descendant::tei:placeName/@key = 'pmb14' or $entity/descendant::tei:placeName/@key = 'pmb185621') and not(contains($entity/tei:eventName/@n, 'robe'))">
-            <div class="side-block">
-                <h3>Theaterzettel</h3>
-                <p>
-                    <a>
-                        <xsl:attribute name="target">
-                            <xsl:text>_blank</xsl:text>
-                        </xsl:attribute>
-                        <xsl:attribute name="href">
-                            <xsl:choose>
-                                <xsl:when test="year-from-date($entity/@when-iso) &lt; 1899">
-                                    <xsl:value-of
-                                        select="concat('https://anno.onb.ac.at/cgi-content/anno?aid=wtz&amp;datum=', replace($entity/@when-iso, '-', ''))"
-                                    />
-                                </xsl:when>
-                                <xsl:otherwise>
-                                    <xsl:value-of
-                                        select="concat('https://anno.onb.ac.at/cgi-content/anno?aid=bth&amp;datum=', replace($entity/@when-iso, '-', ''))"
-                                    />
-                                </xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:attribute>
-                        <xsl:text>ANNO</xsl:text>
-                    </a>
-                </p>
-            </div>
-        </xsl:if>
-    </xsl:template>
+
     <!-- Tageszeitungen-Zeile (ANNO + DDB) -->
     <xsl:template name="event-row-tageszeitungen">
         <xsl:param name="entity" as="node()"/>

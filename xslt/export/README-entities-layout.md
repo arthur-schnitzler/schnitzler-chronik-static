@@ -142,3 +142,20 @@ abhaengig (in dieser Reihenfolge).
 - Mobil (<=992px): Einspaltig, Steckbrief oben, Tabs darunter
 - Tabs: Relationen, Erwaehnungen, bei Orten zusaetzlich Karte
 - Leaflet-Karte wird lazy initialisiert (erst beim Klick auf den Karte-Tab)
+
+## Ressourcen-Block: Gruppierung nach Projektfamilien
+
+Der Block "Ressourcen" (Template `lod-ressourcen` in `entities.xsl`) gruppiert die
+Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
+
+- `<clusters><cluster id="…">` mit `label`, optional `initials`, `color` und `icon`
+  (`<icon src="images/…"/>` oder ein inline-SVG in `<icon>`); die Reihenfolge der
+  `cluster` bestimmt die Reihenfolge der Gruppen.
+- Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
+  `@cluster` erscheinen in der Restgruppe "Mehr" (immer zuletzt).
+- Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
+  (ohne JavaScript; der Zustand wird nicht gespeichert).
+- Enthält die Liste keine `cluster` (z. B. eine ältere projekteigene Kopie), wird der
+  Block wie bisher als eine ungruppierte Reihe ausgegeben.
+
+Das zugehörige CSS (`.ressourcen-gruppe`, `.ressourcen-icon`, …) steht in `entities.css`.
