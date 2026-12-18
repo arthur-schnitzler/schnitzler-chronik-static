@@ -288,6 +288,40 @@
 .ressourcen-gruppe > summary:focus-visible .ressourcen-chevron {
     opacity: 1;
 }
+/* Alle Gruppen gemeinsam ein-/ausklappen: Doppelpfeil neben der Überschrift */
+.ressourcen-block {
+    position: relative;
+}
+.ressourcen-alle {
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    padding: 0 0 4px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.ressourcen-alle[hidden] {
+    display: none;
+}
+/* Pfeile nach oben = einklappen, nach unten = ausklappen */
+.ressourcen-alle .ressourcen-chevron {
+    margin: 0 0 -2px;
+    transform: translateY(4px) rotate(-135deg);
+}
+.ressourcen-alle.alle-zu .ressourcen-chevron {
+    transform: rotate(45deg);
+}
+.ressourcen-alle:hover .ressourcen-chevron,
+.ressourcen-alle:focus-visible .ressourcen-chevron {
+    opacity: 1;
+}
 .ressourcen-gruppe:first-child {
     padding-top: 2px;
 }
@@ -295,7 +329,7 @@
 .ressourcen-gruppe + .ressourcen-rest {
     border-top: 1px solid var(--entity-border-soft);
 }
-/* Pills ohne Cluster: am Ende, ohne Überschrift und Einrückung */
+/* Pills ohne Cluster, wenn kein Sammelcluster (@rest) definiert ist */
 .ressourcen-gruppe + .ressourcen-rest {
     padding-top: 10px;
 }

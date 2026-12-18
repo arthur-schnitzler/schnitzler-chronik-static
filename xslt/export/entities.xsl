@@ -701,7 +701,8 @@
     <!-- Ressourcen-Block: bunte Pills aus list-of-relevant-uris
          (alle Idnos, die nicht Normdaten sind). Sind in list-of-relevant-uris
          cluster-Elemente definiert, werden die Pills nach item/@cluster gruppiert
-         (Gruppe mit Icon/Initialen und Beschriftung); Pills ohne Cluster folgen als eine Reihe.
+         (Gruppe mit Icon/Initialen und Beschriftung); Pills ohne Cluster sammelt
+         der Cluster mit @rest="true" ein; fehlt er, folgen sie als eine Reihe.
          Wikipedia wird jeweils zuerst gerendert. -->
     <xsl:template name="lod-ressourcen">
         <xsl:param name="idno" as="node()"/>
@@ -717,7 +718,10 @@
         </xsl:variable>
         <xsl:if
             test="$wiki-idno or key('only-relevant-uris', $res-idnos/tei:idno/@subtype, $relevant-uris)[1]">
-            <xsl:variable name="clusters" select="$relevant-uris/descendant::cluster[@id]"/>
+            <xsl:variable name="clusters" select="$relevant-uris/descendant::cluster[@id][not(@rest = 'true')]"/>
+            <!-- Sammelcluster ("Mehr") für alles ohne Zuordnung -->
+            <xsl:variable name="rest-cluster" as="element()?"
+                select="$relevant-uris/descendant::cluster[@id][@rest = 'true'][1]"/>
             <xsl:variable name="cluster-ids" as="xs:string*" select="$clusters/@id/string()"/>
             <xsl:variable name="wiki-cluster" as="xs:string" select="
                     string(key('only-relevant-uris', 'wikipedia', $relevant-uris)[1]/@cluster[. = $cluster-ids])"/>
@@ -735,14 +739,20 @@
                     </xsl:call-template>
                 </xsl:for-each>
                 <xsl:call-template name="ressourcen-gruppe">
-                    <xsl:with-param name="cluster" select="()"/>
+                    <xsl:with-param name="cluster" select="$rest-cluster"/>
                     <xsl:with-param name="idnos"
                         select="$res-idnos/tei:idno[not(key('only-relevant-uris', @subtype, $relevant-uris)/@cluster = $cluster-ids)]"/>
                     <xsl:with-param name="wiki-idno" select="$wiki-idno[$wiki-cluster = '']"/>
                 </xsl:call-template>
             </xsl:variable>
-            <div class="side-block">
+            <div class="side-block ressourcen-block">
                 <h3>Ressourcen</h3>
+                <!-- alle Gruppen ein-/ausklappen; entity-tabs.js blendet den Button ein -->
+                <button type="button" class="ressourcen-alle" hidden="hidden"
+                    title="Alle Gruppen einklappen" aria-label="Alle Gruppen einklappen">
+                    <span class="ressourcen-chevron" aria-hidden="true"/>
+                    <span class="ressourcen-chevron" aria-hidden="true"/>
+                </button>
                 <div class="ressourcen-gruppen">
                     <xsl:copy-of select="$gruppen"/>
                 </div>
@@ -756,7 +766,7 @@
             </div>
         </xsl:if>
     </xsl:template>
-    <!-- Eine Gruppe des Ressourcen-Blocks; $cluster leer = Pills ohne Cluster.
+    <!-- Eine Gruppe des Ressourcen-Blocks; $cluster leer = Pills ohne Cluster, wenn es keinen Sammelcluster gibt.
          Liefert nichts, wenn keine Pill entsteht. -->
     <xsl:template name="ressourcen-gruppe">
         <xsl:param name="cluster" as="element()?"/>
