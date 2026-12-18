@@ -11,7 +11,7 @@ several folders of one work have to be shown)
       cluster-Elemente ist die Reihenfolge der Gruppen. Items ohne (bekannten) @cluster
       folgen am Ende als einfache Reihe ohne Überschrift.
     * Die Icons von Schnitzler, Kraus und Bahr sind aus Porträtfotos vektorisiert (potrace, drei bzw. vier Tonstufen).
-      Sie liegen zentral in html/images/ von schnitzler-chronik-static und werden per URL verlinkt,
+      Alle Icons liegen zentral in html/images/ von schnitzler-chronik-static und werden per URL verlinkt,
       damit sie nicht in jede Entitätsseite eingebettet werden.
     * Icon: <icon src="images/…"/> (Pfad relativ zur HTML-Seite oder volle URL) oder ein
       inline-SVG in <icon>; ohne icon wird <initials> auf <color> gezeigt.
@@ -19,9 +19,10 @@ several folders of one work have to be shown)
     -->
     <clusters>
         <cluster id="nachschlagewerke">
-            <label>Nachschlagewerke &amp; Archive</label>
+            <label>Nachschlagewerke</label>
             <initials>i</initials>
             <color>#3b4a5a</color>
+            <icon src="https://schnitzler-chronik.acdh.oeaw.ac.at/images/icon-nachschlagewerke.svg"/>
         </cluster>
         <cluster id="schnitzler">
             <label>Arthur Schnitzler</label>
