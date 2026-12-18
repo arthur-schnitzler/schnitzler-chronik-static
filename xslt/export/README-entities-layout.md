@@ -151,6 +151,10 @@ Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
 - `<clusters><cluster id="…">` mit `label`, optional `initials`, `color` und `icon`
   (`<icon src="images/…"/>` oder ein inline-SVG in `<icon>`); die Reihenfolge der
   `cluster` bestimmt die Reihenfolge der Gruppen.
+- Die Porträt-Icons liegen zentral in `html/images/icon-*.svg` von `schnitzler-chronik-static`
+  und sind per URL verlinkt; Projekte müssen nichts kopieren. Neue Icons erst auf der
+  Chronik-Website veröffentlichen, dann die Projekte neu bauen. Inline-SVG vermeiden, da es
+  in jede Entitätsseite kopiert wird.
 - Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
   `@cluster` erscheinen in der Restgruppe "Mehr" (immer zuletzt).
 - Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
