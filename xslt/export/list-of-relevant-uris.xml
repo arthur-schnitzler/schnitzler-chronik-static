@@ -65,7 +65,7 @@ several folders of one work have to be shown)
     </item>
     <item ana="multiple" cluster="schnitzler">
         <abbr>schnitzler-mikrofilme-daten</abbr>
-        <caption>Mikroverfilmung des Nachlasses</caption>
+        <caption>Mikrofilme</caption>
         <color>#6e7b8b</color>
     </item>
     <item cluster="schnitzler">
@@ -80,7 +80,7 @@ several folders of one work have to be shown)
     </item>
     <item cluster="schnitzler">
         <abbr>schnitzler-fischer</abbr>
-        <caption>Schnitzler – S. Fischer</caption>
+        <caption>Bw S. Fischer</caption>
         <color>#3D4F9F</color>
     </item>
     <item ana="multiple" cluster="schnitzler">
@@ -110,13 +110,8 @@ several folders of one work have to be shown)
     </item>-->
     <item cluster="schnitzler">
         <abbr>schnitzler-bahr</abbr>
-        <caption>Schnitzler/Bahr</caption>
+        <caption>Bw Bahr</caption>
         <color>#0369A1</color>
-    </item>
-    <item cluster="schnitzler">
-        <abbr>schnitzler-orte</abbr>
-        <caption>Aufenthaltsorte</caption>
-        <color>#045344</color>
     </item>
     <item ana="multiple" cluster="schnitzler">
         <abbr>pollaczek</abbr>
@@ -130,16 +125,16 @@ several folders of one work have to be shown)
     </item>
     <item cluster="schnitzler">
         <abbr>Arthur-Schnitzler-digital</abbr>
-        <caption>Arthur Schnitzler digital (Werke 1905–1931)</caption>
+        <caption>AS digital (Werke 1905–1931)</caption>
         <color>#801e23</color>
     </item>
-    <item cluster="nachschlagewerke">
+    <item cluster="schnitzler">
         <abbr>dla-marbach</abbr>
-        <caption>DLA Marbach</caption>
+        <caption>AS im DLA Marbach</caption>
         <color>#C96E22</color>
     </item>
 
-    <item cluster="nachschlagewerke">
+    <item>
         <abbr>kalliope-verbund</abbr>
         <caption>Kalliope Verbundkatalog</caption>
         <color>#003574</color>
@@ -299,13 +294,13 @@ several folders of one work have to be shown)
         <caption>Wien wo es war</caption>
         <color>#734E25</color>
     </item>
-    <item cluster="nachschlagewerke">
+    <item>
         <abbr>anno</abbr>
         <caption>ANNO</caption>
         <color>#b7422f</color>
     </item>
     
-    <item cluster="nachschlagewerke">
+    <item>
         <abbr>anno-theaterzettel</abbr>
         <caption>ANNO Theaterzettel</caption>
         <color>#b7422f</color>
