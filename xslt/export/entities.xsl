@@ -1648,29 +1648,23 @@
                                 </xsl:attribute>
                                 <xsl:value-of select="normalize-space(tei:placeName)"/>
                             </xsl:element>
-                            <xsl:if test="./tei:location/tei:geo">
-                                <div id="map_detail" role="region" aria-label="Karte"
-                                    style="height: 200px; width: 100%; margin-top: .5rem;"/>
-                                <xsl:variable name="mlat"
-                                    select="replace(tokenize(./tei:location[1]/tei:geo[1], '\s')[1], ',', '.')"/>
-                                <xsl:variable name="mlong"
-                                    select="replace(tokenize(./tei:location[1]/tei:geo[1], '\s')[2], ',', '.')"/>
-                                <xsl:variable name="mappin"
-                                    select="concat('mlat=', $mlat, '&amp;mlon=', $mlong)"
-                                    as="xs:string"/>
-                                <xsl:variable name="openstreetmapurl"
-                                    select="concat('https://www.openstreetmap.org/?', $mappin, '#map=12/', $mlat, '/', $mlong)"/>
-                                <div class="text-end">
-                                    <a class="small d-block mt-1" target="_blank">
-                                        <xsl:attribute name="href">
-                                            <xsl:value-of select="$openstreetmapurl"/>
-                                        </xsl:attribute>
-                                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"/> OpenStreetMap </a>
-                                </div>
-                            </xsl:if>
                         </li>
                     </xsl:for-each>
                 </ul>
+                <!-- Eine gemeinsame Karte für alle Orte; befüllt wird sie in listevent.xsl -->
+                <xsl:variable name="geo"
+                    select="($entity/tei:listPlace/tei:place/tei:location/tei:geo[text()])[1]"/>
+                <xsl:if test="$geo">
+                    <div id="map_detail" role="region" aria-label="Karte"
+                        style="height: 200px; width: 100%; margin-top: .5rem;"/>
+                    <xsl:variable name="koordinaten"
+                        select="tokenize(normalize-space(replace($geo, ',', '.')), ' ')"/>
+                    <div class="text-end">
+                        <a class="small d-block mt-1" target="_blank"
+                            href="https://www.openstreetmap.org/?mlat={$koordinaten[1]}&amp;mlon={$koordinaten[2]}#map=12/{$koordinaten[1]}/{$koordinaten[2]}">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"/> OpenStreetMap </a>
+                    </div>
+                </xsl:if>
             </div>
         </xsl:if>
     </xsl:template>
