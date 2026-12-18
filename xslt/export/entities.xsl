@@ -1537,9 +1537,7 @@
                         <xsl:call-template name="lod-normdaten">
                             <xsl:with-param name="idno" select="$idnos"/>
                         </xsl:call-template>
-                        <xsl:call-template name="event-row-theaterzettel">
-                            <xsl:with-param name="entity" select="."/>
-                        </xsl:call-template>
+                        
                         <xsl:call-template name="event-row-tageszeitungen">
                             <xsl:with-param name="entity" select="."/>
                         </xsl:call-template>
@@ -1784,38 +1782,7 @@
             </tr>
         </xsl:if>
     </xsl:template>
-    <!-- Theaterzettel-Zeile (nur Burgtheater-Vorstellungen) -->
-    <xsl:template name="event-row-theaterzettel">
-        <xsl:param name="entity" as="node()"/>
-        <xsl:if
-            test="($entity/descendant::tei:placeName/@key = 'pmb14' or $entity/descendant::tei:placeName/@key = 'pmb185621') and not(contains($entity/tei:eventName/@n, 'robe'))">
-            <div class="side-block">
-                <h3>Theaterzettel</h3>
-                <p>
-                    <a>
-                        <xsl:attribute name="target">
-                            <xsl:text>_blank</xsl:text>
-                        </xsl:attribute>
-                        <xsl:attribute name="href">
-                            <xsl:choose>
-                                <xsl:when test="year-from-date($entity/@when-iso) &lt; 1899">
-                                    <xsl:value-of
-                                        select="concat('https://anno.onb.ac.at/cgi-content/anno?aid=wtz&amp;datum=', replace($entity/@when-iso, '-', ''))"
-                                    />
-                                </xsl:when>
-                                <xsl:otherwise>
-                                    <xsl:value-of
-                                        select="concat('https://anno.onb.ac.at/cgi-content/anno?aid=bth&amp;datum=', replace($entity/@when-iso, '-', ''))"
-                                    />
-                                </xsl:otherwise>
-                            </xsl:choose>
-                        </xsl:attribute>
-                        <xsl:text>ANNO</xsl:text>
-                    </a>
-                </p>
-            </div>
-        </xsl:if>
-    </xsl:template>
+
     <!-- Tageszeitungen-Zeile (ANNO + DDB) -->
     <xsl:template name="event-row-tageszeitungen">
         <xsl:param name="entity" as="node()"/>
