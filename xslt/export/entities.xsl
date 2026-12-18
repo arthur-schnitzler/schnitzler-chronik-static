@@ -797,7 +797,7 @@
                     if ($cluster) then
                         normalize-space($cluster/label)
                     else
-                        'Weitere Ressourcen'"/>
+                        'Mehr'"/>
             <!-- einklappbar, standardmäßig offen -->
             <details class="ressourcen-gruppe" data-cluster="{string($cluster/@id)}" open="open">
                 <summary>

@@ -9,7 +9,7 @@ several folders of one work have to be shown)
     <!-- Gruppen (Cluster) für den Ressourcen-Block der Entitätsseiten (entities.xsl).
     * Jedes item verweist mit @cluster auf eine cluster/@id; die Reihenfolge der
       cluster-Elemente ist die Reihenfolge der Gruppen. Items ohne (bekannten) @cluster
-      landen in einer Restgruppe "Weitere Ressourcen".
+      landen in einer Restgruppe "Mehr" (immer zuletzt).
     * Icon: <icon src="images/…"/> (Pfad relativ zur HTML-Seite oder volle URL) oder ein
       inline-SVG in <icon>; ohne icon wird <initials> auf <color> gezeigt.
     * Gibt es keine cluster-Elemente, erscheinen die Pills wie bisher ungruppiert.
@@ -43,11 +43,6 @@ several folders of one work have to be shown)
             <label>Hermann Bahr</label>
             <initials>HB</initials>
             <color>#8E4162</color>
-        </cluster>
-        <cluster id="editionen">
-            <label>Weiteres</label>
-            <initials>+</initials>
-            <color>#5f5f5f</color>
         </cluster>
     </clusters>
     <item cluster="schnitzler">
@@ -181,42 +176,42 @@ several folders of one work have to be shown)
         <caption>Bahr Tagebücher</caption>
         <color>#ce0000</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>schoenberg-ue</abbr>
         <caption>Schönberg Universal-Edition</caption>
         <color>#C8884A</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>wedekind-korrespondenz</abbr>
         <caption>Wedekind-Korrespondenz</caption>
         <color>#d4a346</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>ansorge</abbr>
         <caption>Conrad Ansorge</caption>
         <color>#2C3E50</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>zweig-digital</abbr>
         <caption>Zweig digital</caption>
         <color>#631a34</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>hanslick</abbr>
         <caption>Hanslick online</caption>
         <color>#222fa8</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>hanslick-online</abbr>
         <caption>Hanslick online</caption>
         <color>#222fa8</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>brahms-online</abbr>
         <caption>Brahms online</caption>
         <color>#00ACC1</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>schubert-digital</abbr>
         <caption>Schubert digital</caption>
         <color>#1a5276</color>
@@ -226,27 +221,27 @@ several folders of one work have to be shown)
         <caption>Semantic Kraus</caption>
         <color>#386A60</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>ibsenstage</abbr>
         <caption>IbsenStage</caption>
         <color>#B56152</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>sturm</abbr>
         <caption>Sturm-Edition</caption>
         <color>#1F618D</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>thun-korrespondenz</abbr>
         <caption>Thun-Korrespondenz</caption>
         <color>#0063a6</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>brenner</abbr>
         <caption>Der Brenner</caption>
         <color>#bbc168</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>schoenbach</abbr>
         <caption>Schönbach</caption>
         <color>#62C3D0</color>
@@ -266,12 +261,12 @@ several folders of one work have to be shown)
         <caption>Jugend in Wien</caption>
         <url>http://www.zeno.org/Literatur/M/Schnitzler,+Arthur/Autobiographisches/Jugend+in+Wien</url>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>auden-musulin-papers</abbr>
         <caption>Auden-Musulin</caption>
         <color>#b59890</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>schaubuehne</abbr>
         <caption>Die Schaubühne</caption>
         <color>#11759a</color>
@@ -363,22 +358,22 @@ several folders of one work have to be shown)
         <caption>Digitalisat</caption>
         <color>#5A5A5A</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>wiener-rundschau</abbr>
         <caption>Wiener Rundschau</caption>
         <color>#7A4E2D</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>tillich-briefe</abbr>
         <caption>Tillich-Briefe</caption>
         <color>#3B5B7A</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>freud</abbr>
         <caption>Freud-Edition</caption>
         <color>#4B3F72</color>
     </item>
-    <item cluster="editionen">
+    <item>
         <abbr>gtrans</abbr>
         <caption>German Translations</caption>
         <color>#2E6F73</color>

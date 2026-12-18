@@ -152,7 +152,7 @@ Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
   (`<icon src="images/…"/>` oder ein inline-SVG in `<icon>`); die Reihenfolge der
   `cluster` bestimmt die Reihenfolge der Gruppen.
 - Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
-  `@cluster` erscheinen in der Restgruppe "Weitere Ressourcen".
+  `@cluster` erscheinen in der Restgruppe "Mehr" (immer zuletzt).
 - Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
   (ohne JavaScript; der Zustand wird nicht gespeichert).
 - Enthält die Liste keine `cluster` (z. B. eine ältere projekteigene Kopie), wird der
