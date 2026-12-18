@@ -289,17 +289,32 @@
                         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
                         crossorigin=""/>
                     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""/>
-                    <script>
-                            var lat = <xsl:value-of select="replace(tokenize(descendant::tei:location[1]/tei:geo[1]/text(), ' ')[1], ',', '.')"/>;
-                            var long = <xsl:value-of select="replace(tokenize(descendant::tei:location[1]/tei:geo[1]/text(), ' ')[2], ',', '.')"/>;
+                    <xsl:variable name="orte" select="tei:listPlace/tei:place[tei:location/tei:geo/text()]"/>
+                    <xsl:if test="$orte">
+                        <script>
+                            var orte = [<xsl:for-each select="$orte">
+                                <xsl:variable name="geo" select="tokenize(normalize-space(tei:location[1]/tei:geo[1]), ' ')"/>
+                                <xsl:text>{lat: </xsl:text>
+                                <xsl:value-of select="replace($geo[1], ',', '.')"/>
+                                <xsl:text>, lng: </xsl:text>
+                                <xsl:value-of select="replace($geo[2], ',', '.')"/>
+                                <xsl:text>, name: "</xsl:text>
+                                <xsl:value-of select="replace(normalize-space(tei:placeName[1]), '([&quot;\\])', '\\$1')"/>
+                                <xsl:text>"}</xsl:text>
+                                <xsl:if test="position() != last()">, </xsl:if>
+                            </xsl:for-each>];
                             $("#map_detail").css("height", "300px");
-                            var map = L.map('map_detail').setView([Number(lat), Number(long)], 13);
+                            var map = L.map('map_detail');
                             L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_33gl_1_b29d3b881005df8691857e49', {
                             maxZoom: 19,
-                            attribution: '&amp;copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &amp;copy; <a href="https://carto.com/attributions">CARTO</a>'
+                            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
                             }).addTo(map);
-                            var marker = L.marker([Number(lat), Number(long)]).addTo(map);
+                            map.fitBounds(orte.map(function (o) { return [o.lat, o.lng]; }), {padding: [30, 30], maxZoom: <xsl:value-of select="if (count($orte) gt 1) then 16 else 13"/>});
+                            orte.forEach(function (o) {
+                                L.marker([o.lat, o.lng]).addTo(map).bindTooltip(o.name);
+                            });
                         </script>
+                    </xsl:if>
                     <link
                         href="https://unpkg.com/tabulator-tables@6.2.1/dist/css/tabulator_bootstrap5.min.css"
                         rel="stylesheet"/>
