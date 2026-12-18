@@ -145,8 +145,10 @@ abhaengig (in dieser Reihenfolge).
 
 ## Ressourcen-Block: Gruppierung nach Projektfamilien
 
-Der Block "Ressourcen" (Template `lod-ressourcen` in `entities.xsl`) gruppiert die
-Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
+Der Block "Ressourcen" (Template `lod-ressourcen` in `entities.xsl`) zeigt pro Zeile einen
+Link mit Farbquadrat (`color` des `item`). Dafür baut der Modus `ressourcen-link` die Pills
+aus `LOD-idnos.xsl` um; Mehrfach-Links (`@ana="multiple"`) öffnen weiterhin ein Modal.
+Der Block gruppiert die Links, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
 
 - `<clusters><cluster id="…">` mit `label`, optional `initials`, `color` und `icon`
   (`<icon src="images/…"/>` oder ein inline-SVG in `<icon>`); die Reihenfolge der
@@ -157,12 +159,12 @@ Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
   in jede Entitätsseite kopiert wird.
 - Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
   `@cluster` sammelt der Cluster mit `@rest="true"` ("Mehr") automatisch an letzter Stelle
-  ein. Ohne einen solchen Cluster folgen sie als einfache Reihe ohne Überschrift.
+  ein. Ohne einen solchen Cluster folgen sie als einfache Liste ohne Überschrift.
 - Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
   (ohne JavaScript; der Zustand wird nicht gespeichert).
 - Ab zwei Gruppen blendet `entity-tabs.js` neben der Überschrift einen Doppelpfeil ein, der
   alle Gruppen gemeinsam ein- oder ausklappt.
 - Enthält die Liste keine `cluster` (z. B. eine ältere projekteigene Kopie), wird der
-  Block wie bisher als eine ungruppierte Reihe ausgegeben.
+  Block als eine ungruppierte Liste ausgegeben.
 
-Das zugehörige CSS (`.ressourcen-gruppe`, `.ressourcen-icon`, …) steht in `entities.css`.
+Das zugehörige CSS (`.ressourcen-gruppe`, `.ressourcen-icon`, `.ressourcen-links`, …) steht in `entities.css`.
