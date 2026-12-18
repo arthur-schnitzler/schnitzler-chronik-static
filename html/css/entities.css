@@ -254,10 +254,39 @@
     flex-direction: column;
 }
 .ressourcen-gruppe {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
     padding: 8px 0;
+}
+.ressourcen-gruppe > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ressourcen-gruppe > summary::-webkit-details-marker { display: none; }
+.ressourcen-gruppe > summary::marker { content: ''; }
+/* Pills unter der Beschriftung ausrichten: Icon (30px) + Abstand (10px) */
+.ressourcen-gruppe > .buttonreihe {
+    padding-left: 40px;
+}
+.ressourcen-chevron {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 4px 0 auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    color: var(--entity-ink-soft);
+    transform: rotate(-45deg);
+    transition: transform .18s, opacity .18s;
+    opacity: .4;
+}
+.ressourcen-gruppe[open] > summary .ressourcen-chevron {
+    transform: rotate(45deg);
+}
+.ressourcen-gruppe > summary:hover .ressourcen-chevron,
+.ressourcen-gruppe > summary:focus-visible .ressourcen-chevron {
+    opacity: 1;
 }
 .ressourcen-gruppe:first-child {
     padding-top: 2px;
@@ -287,13 +316,8 @@
     height: 100%;
     display: block;
 }
-.ressourcen-gruppe-inhalt {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
 .ressourcen-gruppe-label {
+    min-width: 0;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .08em;

@@ -798,39 +798,41 @@
                         normalize-space($cluster/label)
                     else
                         'Weitere Ressourcen'"/>
-            <div class="ressourcen-gruppe" data-cluster="{string($cluster/@id)}">
-                <xsl:choose>
-                    <xsl:when test="$cluster/icon/@src">
-                        <img class="ressourcen-icon" src="{$cluster/icon/@src}" alt=""/>
-                    </xsl:when>
-                    <xsl:when test="$cluster/icon/*">
-                        <span class="ressourcen-icon" aria-hidden="true">
-                            <xsl:copy-of select="$cluster/icon/*" copy-namespaces="no"/>
-                        </span>
-                    </xsl:when>
-                    <xsl:otherwise>
-                        <span class="ressourcen-icon ressourcen-icon-initialen" aria-hidden="true">
-                            <xsl:if test="$cluster/color">
-                                <xsl:attribute name="style"
-                                    select="concat('background-color: ', normalize-space($cluster/color))"/>
-                            </xsl:if>
-                            <xsl:value-of select="
-                                    if ($cluster/initials) then
-                                        normalize-space($cluster/initials)
-                                    else
-                                        '+'"/>
-                        </span>
-                    </xsl:otherwise>
-                </xsl:choose>
-                <div class="ressourcen-gruppe-inhalt">
+            <!-- einklappbar, standardmäßig offen -->
+            <details class="ressourcen-gruppe" data-cluster="{string($cluster/@id)}" open="open">
+                <summary>
+                    <xsl:choose>
+                        <xsl:when test="$cluster/icon/@src">
+                            <img class="ressourcen-icon" src="{$cluster/icon/@src}" alt=""/>
+                        </xsl:when>
+                        <xsl:when test="$cluster/icon/*">
+                            <span class="ressourcen-icon" aria-hidden="true">
+                                <xsl:copy-of select="$cluster/icon/*" copy-namespaces="no"/>
+                            </span>
+                        </xsl:when>
+                        <xsl:otherwise>
+                            <span class="ressourcen-icon ressourcen-icon-initialen" aria-hidden="true">
+                                <xsl:if test="$cluster/color">
+                                    <xsl:attribute name="style"
+                                        select="concat('background-color: ', normalize-space($cluster/color))"/>
+                                </xsl:if>
+                                <xsl:value-of select="
+                                        if ($cluster/initials) then
+                                            normalize-space($cluster/initials)
+                                        else
+                                            '+'"/>
+                            </span>
+                        </xsl:otherwise>
+                    </xsl:choose>
                     <span class="ressourcen-gruppe-label">
                         <xsl:value-of select="$label"/>
                     </span>
-                    <p class="buttonreihe">
-                        <xsl:copy-of select="$pills"/>
-                    </p>
-                </div>
-            </div>
+                    <span class="ressourcen-chevron" aria-hidden="true"/>
+                </summary>
+                <p class="buttonreihe">
+                    <xsl:copy-of select="$pills"/>
+                </p>
+            </details>
         </xsl:if>
     </xsl:template>
     <!-- Anzahl der direkten Erwähnungen einer Entität -->

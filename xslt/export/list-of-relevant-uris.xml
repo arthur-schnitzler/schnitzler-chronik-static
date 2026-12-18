@@ -15,6 +15,11 @@ several folders of one work have to be shown)
     * Gibt es keine cluster-Elemente, erscheinen die Pills wie bisher ungruppiert.
     -->
     <clusters>
+        <cluster id="nachschlagewerke">
+            <label>Nachschlagewerke &amp; Archive</label>
+            <initials>i</initials>
+            <color>#3b4a5a</color>
+        </cluster>
         <cluster id="schnitzler">
             <label>Arthur Schnitzler</label>
             <initials>AS</initials>
@@ -40,14 +45,9 @@ several folders of one work have to be shown)
             <color>#8E4162</color>
         </cluster>
         <cluster id="editionen">
-            <label>Weitere Editionen</label>
+            <label>Weiteres</label>
             <initials>+</initials>
             <color>#5f5f5f</color>
-        </cluster>
-        <cluster id="nachschlagewerke">
-            <label>Nachschlagewerke &amp; Archive</label>
-            <initials>i</initials>
-            <color>#3b4a5a</color>
         </cluster>
     </clusters>
     <item cluster="schnitzler">
