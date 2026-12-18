@@ -156,9 +156,12 @@ Pills, wenn `list-of-relevant-uris.xml` `cluster`-Elemente enthält:
   Chronik-Website veröffentlichen, dann die Projekte neu bauen. Inline-SVG vermeiden, da es
   in jede Entitätsseite kopiert wird.
 - Jedes `item` verweist mit `@cluster` auf eine Gruppe. Items ohne (bekannten)
-  `@cluster` folgen am Ende als einfache Reihe ohne Überschrift und Einrückung.
+  `@cluster` sammelt der Cluster mit `@rest="true"` ("Mehr") automatisch an letzter Stelle
+  ein. Ohne einen solchen Cluster folgen sie als einfache Reihe ohne Überschrift.
 - Jede Gruppe ist ein `<details open>` und lässt sich über ihre Kopfzeile einklappen
   (ohne JavaScript; der Zustand wird nicht gespeichert).
+- Ab zwei Gruppen blendet `entity-tabs.js` neben der Überschrift einen Doppelpfeil ein, der
+  alle Gruppen gemeinsam ein- oder ausklappt.
 - Enthält die Liste keine `cluster` (z. B. eine ältere projekteigene Kopie), wird der
   Block wie bisher als eine ungruppierte Reihe ausgegeben.
 
